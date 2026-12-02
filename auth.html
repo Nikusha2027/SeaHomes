@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ka" class="scroll-smooth scroll-pt-28">
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-ivory: #f2f7fb;
+        --color-paper: #e5eef5;
+        --color-navy: #132d49;
+        --color-navy-deep: #0c2139;
+        --color-muted: #50667a;
+        --color-sea: #59b8e8;
+        --color-sea-light: #8bd0f1;
+        --color-sea-deep: #236c98;
+        --font-sans: "Noto Sans Georgian", "Segoe UI", Arial, sans-serif;
+        --font-display: "Noto Serif Georgian", Sylfaen, Georgia, serif;
+      }
+    @layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+  a { color: inherit; text-decoration: none; transition: color .2s ease, transform .2s ease; }
+  a:hover { transform: translateY(-2px); }
+  img { display: block; max-width: 100%; }
+  a:focus-visible, button:focus-visible { @apply outline-2 outline-sea-deep outline-offset-4; }
+}
+@media (prefers-reduced-motion: reduce) { a:hover { transform: none; } *, *::before, *::after { transition-duration: .01ms !important; } }
+</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f7fb">
+    <meta name="description" content="SeaHomes პირადი სივრცე — შენახული რეზიდენციები და დათვალიერებები.">
+    <meta name="robots" content="noindex, follow">
+    <title>შესვლა — SeaHomes</title>
+  </head>
+  <body class="m-0 bg-ivory font-sans text-navy antialiased selection:bg-sea selection:text-navy-deep">
+    <header class="site-header fixed z-10 top-5 right-[4.1%] left-[4.1%] flex min-h-[76px] items-center justify-between border border-[rgba(19,45,73,0.08)] bg-[rgba(242,247,251,0.95)] px-[clamp(20px,3vw,44px)] shadow-[0_8px_36px_rgba(12,33,57,0.09)] backdrop-blur-[15px] max-[1050px]:top-3 max-[1050px]:right-[3.5%] max-[1050px]:left-[3.5%] max-[1050px]:min-h-[67px] max-[1050px]:px-[19px] max-[560px]:top-[9px] max-[560px]:right-[4%] max-[560px]:left-[4%] max-[560px]:min-h-[63px]">
+      <a class="brand inline-flex items-center gap-[11px]" href="index.html" aria-label="SeaHomes — მთავარი გვერდი">
+        <span class="brand-mark grid size-[37px] place-items-center border border-sea-deep font-display text-[.82rem] font-semibold tracking-[-.15em] text-navy max-[1050px]:size-[33px] [&>span]:text-sea-deep" aria-hidden="true">S<span>H</span></span>
+        <span class="brand-copy grid gap-1 [&>span]:font-display [&>span]:text-[.81rem] [&>span]:font-bold [&>span]:tracking-[.12em] [&>small]:text-muted [&>small]:text-[.46rem] [&>small]:font-semibold [&>small]:tracking-[.22em] max-[560px]:[&>span]:text-[.72rem] max-[560px]:[&>small]:text-[.41rem]"><span>SEAHOMES</span><small>COASTAL PROPERTY</small></span>
+      </a>
+
+      <button class="menu-toggle hidden group max-[1050px]:grid max-[1050px]:size-[42px] max-[1050px]:place-content-center max-[1050px]:gap-[6px] max-[1050px]:border-0 max-[1050px]:bg-transparent max-[1050px]:cursor-pointer [&>span]:h-px [&>span]:w-[22px] [&>span]:bg-navy [&>span]:transition-transform [&>span]:duration-200 [&>span:first-child]:group-aria-expanded:translate-y-[3.5px] [&>span:first-child]:group-aria-expanded:rotate-45 [&>span:last-child]:group-aria-expanded:-translate-y-[3.5px] [&>span:last-child]:group-aria-expanded:-rotate-45" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="მენიუს გახსნა">
+        <span></span><span></span>
+      </button>
+
+      <nav class="site-nav flex items-center gap-[clamp(10px,2vw,28px)] max-[1050px]:absolute max-[1050px]:top-[calc(100%+6px)] max-[1050px]:right-0 max-[1050px]:left-0 max-[1050px]:hidden max-[1050px]:items-stretch max-[1050px]:gap-0 max-[1050px]:border max-[1050px]:border-[rgba(19,45,73,0.1)] max-[1050px]:bg-ivory max-[1050px]:px-[17px] max-[1050px]:pt-2 max-[1050px]:pb-[14px] max-[1050px]:shadow-[0_15px_30px_rgba(12,33,57,0.12)] max-[1050px]:[&.is-open]:flex max-[1050px]:[&.is-open]:flex-col [&>a]:text-navy [&>a]:text-[.7rem] [&>a]:font-semibold [&>a:hover]:text-sea-deep [&>a:hover]:-translate-y-0.5 max-[1050px]:[&>a:not(.nav-contact)]:border-b max-[1050px]:[&>a:not(.nav-contact)]:border-[rgba(19,45,73,0.19)] max-[1050px]:[&>a:not(.nav-contact)]:py-[15px]" id="site-nav" aria-label="მთავარი ნავიგაცია">
+        <a href="index.html#portfolio" data-i18n="projects">პროექტები</a>
+        <a href="index.html#about" data-i18n="aboutNav">ჩვენ შესახებ</a>
+        <a href="index.html#advantages" data-i18n="advantagesNav">უპირატესობები</a>
+        <a href="index.html#locations" data-i18n="locationsNav">ლოკაციები</a>
+        <button class="language-toggle min-w-[42px] h-[42px] border border-[rgba(19,45,73,0.16)] bg-transparent text-navy text-[.68rem] font-bold tracking-[.08em] transition-colors duration-200 hover:bg-navy hover:text-sea cursor-pointer max-[1050px]:absolute max-[1050px]:right-[73px] max-[1050px]:top-3" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+        <a class="nav-auth whitespace-nowrap text-navy text-[.7rem] font-bold" href="auth.html" data-i18n="authNav">შესვლა</a>
+        <div class="nav-actions flex items-center gap-2 max-[1050px]:mt-[11px] max-[1050px]:w-full max-[1050px]:gap-2">
+          <a class="nav-register inline-flex min-h-[43px] items-center justify-center whitespace-nowrap border border-sea-deep px-[14px] text-navy! text-[.7rem] font-bold hover:bg-sea hover:text-navy! max-[1050px]:min-h-[45px] max-[1050px]:flex-1 max-[1050px]:min-w-0" href="auth.html?mode=register" data-i18n="registerNav">რეგისტრაცია</a>
+          <a class="nav-contact flex min-w-[145px] min-h-[43px] items-center justify-center gap-[15px] bg-navy text-sea transition-[background,color,transform,box-shadow] duration-200 hover:bg-navy-deep hover:text-sea-light hover:shadow-[0_7px_18px_rgba(12,33,57,0.2)] max-[1050px]:min-h-[45px] max-[1050px]:flex-1 max-[1050px]:min-w-0 [&_span]:text-base" href="contact.html" data-i18n="contactNav">კონტაქტი <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="auth-page min-h-screen bg-ivory pt-[138px] max-[1050px]:pt-[105px]">
+      <section class="auth-page-grid section-shell grid min-h-[calc(100vh-138px)] grid-cols-[minmax(280px,.8fr)_minmax(420px,1.2fr)] items-center gap-[clamp(50px,8vw,110px)] py-[55px] max-[1050px]:min-h-0 max-[1050px]:grid-cols-1 px-[8.1%] max-[1050px]:px-[6%] max-[560px]:px-[21px] min-[1500px]:px-[max(8.1%,calc((100vw-1330px)/2))]" aria-labelledby="auth-title">
+        <div class="auth-intro [&_h1]:my-[16px_20px] [&_h1]:font-display [&_h1]:text-navy [&_h1]:text-[clamp(3.2rem,6vw,6.2rem)] [&_h1]:font-medium [&_h1]:leading-[.95] [&_h1]:tracking-[-.055em] [&_h1_em]:text-sea-deep [&_h1_em]:not-italic [&>p:not(.eyebrow)]:max-w-[430px] [&>p:not(.eyebrow)]:text-muted [&>p:not(.eyebrow)]:leading-[1.8]">
+          <p class="eyebrow my-0 flex items-center gap-[11px] text-sea-deep text-[.61rem] font-bold tracking-[.07em] leading-[1.8] [&>span:first-child]:h-px [&>span:first-child]:w-[25px] [&>span:first-child]:shrink-0 [&>span:first-child]:bg-sea-deep max-[560px]:gap-2 max-[560px]:text-[.56rem] max-[560px]:[&>span:first-child]:w-[18px]"><span></span><span data-i18n="eyebrow">პირადი სივრცე</span></p>
+          <h1 id="auth-title" data-i18n-html="title">შენი სახლი <em>ბლომად.</em></h1>
+          <p data-i18n="intro">შედი ანგარიშში, შენახული მასალებისა და დაგეგმილი დათვალიერებების სამართავად.</p>
+        </div>
+
+        <div class="auth-card bg-paper p-[clamp(28px,4vw,48px)]">
+          <div class="auth-tabs mb-8 flex border-b border-[rgba(19,45,73,0.15)]" role="tablist" aria-label="Account access">
+            <button class="auth-tab is-active flex-1 border-0 border-b-2 border-transparent bg-transparent p-[13px] text-muted text-[.72rem] font-bold cursor-pointer aria-selected:text-navy aria-selected:border-sea-deep" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-form" data-i18n="loginTab">შესვლა</button>
+            <button class="auth-tab flex-1 border-0 border-b-2 border-transparent bg-transparent p-[13px] text-muted text-[.72rem] font-bold cursor-pointer aria-selected:text-navy aria-selected:border-sea-deep" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form" data-i18n="registerTab">რეგისტრაცია</button>
+          </div>
+
+          <form class="auth-form grid gap-5 [&[hidden]]:hidden [&_.form-field_input]:border [&_.form-field_input]:border-[rgba(19,45,73,0.12)] [&_.form-field_input]:bg-ivory [&_.form-field_input]:px-[14px] [&_.form-field_input]:py-[13px]" id="login-form" role="tabpanel" aria-labelledby="login-tab">
+            <div class="form-field grid gap-[9px] [&>label]:text-navy [&>label]:text-[.65rem] [&>label]:font-bold [&>label]:tracking-[.08em] [&>label]:uppercase [&_input]:w-full [&_input]:border-0 [&_input]:border-b [&_input]:border-[rgba(19,45,73,0.24)] [&_input]:rounded-none [&_input]:bg-transparent [&_input]:px-[2px] [&_input]:py-3 [&_input]:text-navy [&_input]:outline-none [&_input:focus]:border-sea-deep [&_textarea]:w-full [&_textarea]:min-h-[130px] [&_textarea]:resize-y [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[rgba(19,45,73,0.24)] [&_textarea]:rounded-none [&_textarea]:bg-transparent [&_textarea]:px-[2px] [&_textarea]:py-3 [&_textarea]:text-navy [&_textarea]:outline-none [&_textarea:focus]:border-sea-deep">
+              <label for="login-email" data-i18n="emailLabel">ელფოსტა</label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field grid gap-[9px] [&>label]:text-navy [&>label]:text-[.65rem] [&>label]:font-bold [&>label]:tracking-[.08em] [&>label]:uppercase [&_input]:w-full [&_input]:border-0 [&_input]:border-b [&_input]:border-[rgba(19,45,73,0.24)] [&_input]:rounded-none [&_input]:bg-transparent [&_input]:px-[2px] [&_input]:py-3 [&_input]:text-navy [&_input]:outline-none [&_input:focus]:border-sea-deep [&_textarea]:w-full [&_textarea]:min-h-[130px] [&_textarea]:resize-y [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[rgba(19,45,73,0.24)] [&_textarea]:rounded-none [&_textarea]:bg-transparent [&_textarea]:px-[2px] [&_textarea]:py-3 [&_textarea]:text-navy [&_textarea]:outline-none [&_textarea:focus]:border-sea-deep">
+              <label for="login-password" data-i18n="passwordLabel">პაროლი</label>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+            </div>
+            <div class="auth-options flex items-center justify-between gap-5 text-muted text-[.68rem] [&_label]:flex [&_label]:items-center [&_label]:gap-[7px] [&_a]:font-bold [&_a]:text-navy">
+              <label><input type="checkbox" name="remember"> <span data-i18n="remember">დამიმახსოვრე</span></label>
+              <a href="mailto:hello@SeaHomes.ge" data-i18n="forgot">პაროლი დაგავიწყდა?</a>
+            </div>
+            <p class="form-status col-span-full min-h-[1.5em] m-0 text-sea-deep text-[.68rem] font-bold" id="auth-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary inline-flex min-h-[51px] items-center justify-between gap-6 px-5 text-[.67rem] font-bold transition-[color,background,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(12,33,57,0.16)] [&_span]:text-base mt-[26px] bg-sea text-navy-deep hover:bg-sea-light" type="submit" data-i18n="loginButton">შესვლა <span aria-hidden="true">↗</span></button>
+          </form>
+
+          <form class="auth-form grid gap-5 [&[hidden]]:hidden [&_.form-field_input]:border [&_.form-field_input]:border-[rgba(19,45,73,0.12)] [&_.form-field_input]:bg-ivory [&_.form-field_input]:px-[14px] [&_.form-field_input]:py-[13px]" id="register-form" role="tabpanel" aria-labelledby="register-tab" hidden>
+            <div class="form-field grid gap-[9px] [&>label]:text-navy [&>label]:text-[.65rem] [&>label]:font-bold [&>label]:tracking-[.08em] [&>label]:uppercase [&_input]:w-full [&_input]:border-0 [&_input]:border-b [&_input]:border-[rgba(19,45,73,0.24)] [&_input]:rounded-none [&_input]:bg-transparent [&_input]:px-[2px] [&_input]:py-3 [&_input]:text-navy [&_input]:outline-none [&_input:focus]:border-sea-deep [&_textarea]:w-full [&_textarea]:min-h-[130px] [&_textarea]:resize-y [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[rgba(19,45,73,0.24)] [&_textarea]:rounded-none [&_textarea]:bg-transparent [&_textarea]:px-[2px] [&_textarea]:py-3 [&_textarea]:text-navy [&_textarea]:outline-none [&_textarea:focus]:border-sea-deep">
+              <label for="register-name" data-i18n="nameLabel">სახელი და გვარი</label>
+              <input id="register-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="form-field grid gap-[9px] [&>label]:text-navy [&>label]:text-[.65rem] [&>label]:font-bold [&>label]:tracking-[.08em] [&>label]:uppercase [&_input]:w-full [&_input]:border-0 [&_input]:border-b [&_input]:border-[rgba(19,45,73,0.24)] [&_input]:rounded-none [&_input]:bg-transparent [&_input]:px-[2px] [&_input]:py-3 [&_input]:text-navy [&_input]:outline-none [&_input:focus]:border-sea-deep [&_textarea]:w-full [&_textarea]:min-h-[130px] [&_textarea]:resize-y [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[rgba(19,45,73,0.24)] [&_textarea]:rounded-none [&_textarea]:bg-transparent [&_textarea]:px-[2px] [&_textarea]:py-3 [&_textarea]:text-navy [&_textarea]:outline-none [&_textarea:focus]:border-sea-deep">
+              <label for="register-email" data-i18n="emailLabel">ელფოსტა</label>
+              <input id="register-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="form-field grid gap-[9px] [&>label]:text-navy [&>label]:text-[.65rem] [&>label]:font-bold [&>label]:tracking-[.08em] [&>label]:uppercase [&_input]:w-full [&_input]:border-0 [&_input]:border-b [&_input]:border-[rgba(19,45,73,0.24)] [&_input]:rounded-none [&_input]:bg-transparent [&_input]:px-[2px] [&_input]:py-3 [&_input]:text-navy [&_input]:outline-none [&_input:focus]:border-sea-deep [&_textarea]:w-full [&_textarea]:min-h-[130px] [&_textarea]:resize-y [&_textarea]:border-0 [&_textarea]:border-b [&_textarea]:border-[rgba(19,45,73,0.24)] [&_textarea]:rounded-none [&_textarea]:bg-transparent [&_textarea]:px-[2px] [&_textarea]:py-3 [&_textarea]:text-navy [&_textarea]:outline-none [&_textarea:focus]:border-sea-deep">
+              <label for="register-password" data-i18n="passwordLabel">პაროლი</label>
+              <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="6" required>
+            </div>
+            <p class="form-status col-span-full min-h-[1.5em] m-0 text-sea-deep text-[.68rem] font-bold" id="register-status" role="status" aria-live="polite"></p>
+            <button class="button button-primary inline-flex min-h-[51px] items-center justify-between gap-6 px-5 text-[.67rem] font-bold transition-[color,background,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(12,33,57,0.16)] [&_span]:text-base mt-[26px] bg-sea text-navy-deep hover:bg-sea-light" type="submit" data-i18n="registerButton">ანგარიშის შექმნა <span aria-hidden="true">↗</span></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell grid min-h-[91px] grid-cols-[1.1fr_1.3fr_1.1fr_1fr_1fr_auto] items-center gap-[22px] border-t border-[rgba(242,247,251,0.16)] bg-navy-deep max-[1050px]:grid-cols-[1fr_1.2fr_1fr_auto] max-[1050px]:gap-[13px] max-[1050px]:py-4 max-[560px]:min-h-0 max-[560px]:grid-cols-2 max-[560px]:gap-x-[10px] max-[560px]:gap-y-4 max-[560px]:py-[19px] [&>p]:m-0 [&>p]:text-[#c4deed] [&>p]:text-[.56rem] [&>p]:leading-[1.8] max-[1050px]:[&>p]:hidden [&_.footer-email]:text-ivory [&_.footer-legal]:text-[#c4deed] [&_.footer-legal]:text-[.56rem] [&_.footer-legal]:leading-[1.8] [&_.back-to-top]:justify-self-center [&_.back-to-top]:text-sea [&_.back-to-top]:font-semibold [&_.copyright]:text-right [&_.copyright]:text-sea [&_.copyright]:whitespace-nowrap max-[560px]:[&_.back-to-top]:col-start-2 max-[560px]:[&_.back-to-top]:justify-self-end max-[560px]:[&_.copyright]:col-span-full max-[560px]:[&_.copyright]:text-left px-[8.1%] max-[1050px]:px-[6%] max-[560px]:px-[21px] min-[1500px]:px-[max(8.1%,calc((100vw-1330px)/2))]">
+      <a class="brand footer-brand inline-flex items-center gap-[11px] [&_.brand-copy>span]:text-ivory [&_.brand-mark]:text-ivory [&_.brand-copy_small]:text-sea [&_.brand-mark>span]:text-sea" href="index.html">
+        <span class="brand-mark grid size-[37px] place-items-center border border-sea-deep font-display text-[.82rem] font-semibold tracking-[-.15em] text-navy max-[1050px]:size-[33px] [&>span]:text-sea-deep" aria-hidden="true">S<span>H</span></span>
+        <span class="brand-copy grid gap-1 [&>span]:font-display [&>span]:text-[.81rem] [&>span]:font-bold [&>span]:tracking-[.12em] [&>small]:text-muted [&>small]:text-[.46rem] [&>small]:font-semibold [&>small]:tracking-[.22em] max-[560px]:[&>span]:text-[.72rem] max-[560px]:[&>small]:text-[.41rem]"><span>SEAHOMES</span><small>COASTAL PROPERTY</small></span>
+      </a>
+      <p data-i18n="footerTagline">ზღვისპირა სახლები. გააზრებული ცხოვრება.</p>
+      <a class="footer-email text-[.56rem] leading-[1.8] transition-colors duration-200 hover:text-sea" href="mailto:hello@SeaHomes.ge">hello@SeaHomes.ge</a>
+      <a class="back-to-top text-[.56rem] leading-[1.8] text-[#c4deed] transition-[color,transform] duration-200 hover:-translate-y-0.5" href="index.html" data-i18n="backHome">მთავარზე დაბრუნება ↑</a>
+      <span class="copyright text-[.56rem] leading-[1.8] text-sea text-right whitespace-nowrap">© <span id="current-year">2026</span> SeaHomes</span>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const siteNav = document.querySelector(".site-nav");
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        siteNav.classList.toggle("is-open", !isOpen);
+      });
+
+      const translations = {
+        ka: {
+          projects: "პროექტები", aboutNav: "ჩვენ შესახებ", advantagesNav: "უპირატესობები",
+          locationsNav: "ლოკაციები", authNav: "შესვლა", registerNav: "რეგისტრაცია", contactNav: 'კონტაქტი <span aria-hidden="true">↗</span>',
+          eyebrow: "პირადი სივრცე", title: "შენი სახლი <em>ახლოს.</em>",
+          intro: "შედი ანგარიშში, შენახული მასალებისა და დაგეგმილი დათვალიერებების სამართავად.",
+          loginTab: "შესვლა", registerTab: "რეგისტრაცია", emailLabel: "ელფოსტა",
+          passwordLabel: "პაროლი", remember: "დამიმახსოვრე", forgot: "პაროლი დაგავიწყდა?",
+          loginButton: 'შესვლა <span aria-hidden="true">↗</span>',
+          nameLabel: "სახელი და გვარი", registerButton: 'ანგარიშის შექმნა <span aria-hidden="true">↗</span>',
+          footerTagline: "ზღვისპირა სახლები. გააზრებული ცხოვრება.", backHome: "მთავარზე დაბრუნება ↑"
+        },
+        en: {
+          projects: "Projects", aboutNav: "About us", advantagesNav: "Advantages",
+          locationsNav: "Locations", authNav: "Login", registerNav: "Register", contactNav: 'Contact <span aria-hidden="true">↗</span>',
+          eyebrow: "Private area", title: "Your home <em>awaits.</em>",
+          intro: "Sign in to manage saved properties and plan upcoming viewings.",
+          loginTab: "Login", registerTab: "Register", emailLabel: "Email",
+          passwordLabel: "Password", remember: "Remember me", forgot: "Forgot password?",
+          loginButton: 'Login <span aria-hidden="true">↗</span>',
+          nameLabel: "Full name", registerButton: 'Create account <span aria-hidden="true">↗</span>',
+          footerTagline: "Coastal homes. Considered living.", backHome: "Back to home ↑"
+        }
+      };
+
+      const languageToggle = document.querySelector("[data-language-toggle]");
+      const setLanguage = (language) => {
+        document.documentElement.lang = language;
+        localStorage.setItem("nikas-language", language);
+        languageToggle.textContent = language === "ka" ? "EN" : "KA";
+        languageToggle.setAttribute("aria-label", language === "ka" ? "Switch to English" : "Switch to Georgian");
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (translations[language][key]) element.innerHTML = translations[language][key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+          const key = element.dataset.i18nHtml;
+          if (translations[language][key]) element.innerHTML = translations[language][key];
+        });
+        document.title = language === "ka" ? "შესვლა — SeaHomes" : "Login — SeaHomes";
+      };
+      languageToggle.addEventListener("click", () => setLanguage(document.documentElement.lang === "ka" ? "en" : "ka"));
+      setLanguage(localStorage.getItem("nikas-language") || "ka");
+
+      const tabs = [...document.querySelectorAll(".auth-tab")];
+      const loginForm = document.querySelector("#login-form");
+      const registerForm = document.querySelector("#register-form");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const showRegister = tab.id === "register-tab";
+          tabs.forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-selected", String(active));
+          });
+          loginForm.hidden = showRegister;
+          registerForm.hidden = !showRegister;
+        });
+      });
+
+      if (new URLSearchParams(window.location.search).get("mode") === "register") {
+        document.querySelector("#register-tab").click();
+      }
+
+      document.querySelectorAll(".auth-form").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const status = document.querySelector(form.id === "login-form" ? "#auth-status" : "#register-status");
+          status.textContent = document.documentElement.lang === "ka"
+            ? "ანგარიშის სისტემა backend-ს საჭიროებს. მონაცემები არ იქნა შენახული."
+            : "Account management requires a secure backend. No data was stored.";
+        });
+      });
+      document.querySelector("#current-year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

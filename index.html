@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ka" class="scroll-smooth scroll-pt-28">
+<head> 
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-ivory: #f2f7fb;
+    --color-paper: #e5eef5;
+    --color-navy: #132d49;
+    --color-navy-deep: #0c2139;
+    --color-muted: #50667a;
+    --color-sea: #59b8e8;
+    --color-sea-light: #8bd0f1;
+    --color-sea-deep: #236c98;
+    --font-sans: "Noto Sans Georgian", "Segoe UI", Arial, sans-serif;
+    --font-display: "Noto Serif Georgian", Sylfaen, Georgia, serif;
+  }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+  a { color: inherit; text-decoration: none; transition: color .2s ease, transform .2s ease; }
+  a:hover { transform: translateY(-2px); }
+  img { display: block; max-width: 100%; }
+  a:focus-visible, button:focus-visible { @apply outline-2 outline-sea-deep outline-offset-4; }
+}
+.has-scroll-reveal [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.65,.3,1); }
+.has-scroll-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+.has-scroll-reveal .project-card:nth-child(2), .has-scroll-reveal .advantage-card:nth-child(2), .has-scroll-reveal .location-card:nth-child(2) { transition-delay: .1s; }
+.has-scroll-reveal .project-card:nth-child(3), .has-scroll-reveal .advantage-card:nth-child(3), .has-scroll-reveal .location-card:nth-child(3) { transition-delay: .2s; }
+.has-scroll-reveal .project-card.is-visible:hover, .has-scroll-reveal .advantage-card.is-visible:hover, .has-scroll-reveal .location-card.is-visible:hover { transform: translateY(-5px); }
+.project-page.page-turn-forward { transform-origin: left center; animation: page-turn-forward .45s cubic-bezier(.2,.65,.3,1) both; backface-visibility: hidden; }
+.project-page.page-turn-backward { transform-origin: right center; animation: page-turn-backward .45s cubic-bezier(.2,.65,.3,1) both; backface-visibility: hidden; }
+@keyframes page-turn-forward { from { opacity: .45; transform: perspective(1600px) rotateY(-8deg) translateX(30px); } to { opacity: 1; transform: perspective(1600px) rotateY(0) translateX(0); } }
+@keyframes page-turn-backward { from { opacity: .45; transform: perspective(1600px) rotateY(8deg) translateX(-30px); } to { opacity: 1; transform: perspective(1600px) rotateY(0) translateX(0); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a:hover { transform: none; } *, *::before, *::after { transition-duration: .01ms !important; } .has-scroll-reveal [data-reveal] { opacity: 1; transform: none; transition: none; } .project-page.page-turn-forward, .project-page.page-turn-backward { animation: none; } }
+</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f7fb">
+    <meta name="description" content="SeaHomes — ზღვისპირა სახლები, გამორჩეული არქიტექტურა და ახალი მისამართები ბათუმში.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:locale" content="ka_GE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:site_name" content="SeaHomes">
+    <meta property="og:url" content="https://seahomes.ge/">
+    <meta property="og:title" content="SeaHomes — ზღვისპირა სახლები">
+    <meta property="og:description" content="იპოვე სახლი, რომელშიც ზღვის ხედით იწყებ ყოველ დილას.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://seahomes.ge/nikas-coast.jpg">
+    <meta property="og:image:alt" content="თანამედროვე ზღვისპირა სახლი და აუზი ბათუმში">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SeaHomes — ზღვისპირა სახლები">
+    <meta name="twitter:description" content="იპოვე სახლი, რომელშიც ზღვის ხედით იწყებ ყოველ დილას.">
+    <meta name="twitter:image" content="https://seahomes.ge/nikas-coast.jpg">
+    <meta name="twitter:image:alt" content="თანამედროვე ზღვისპირა სახლი და აუზი ბათუმში">
+    <link rel="canonical" href="https://seahomes.ge/">
+    <title>SeaHomes — ზღვისპირა სახლები</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "RealEstateAgent",
+        "@id": "https://seahomes.ge/#real-estate-agent",
+        "name": "SeaHomes",
+        "url": "https://seahomes.ge/",
+        "image": "https://seahomes.ge/nikas-coast.jpg",
+        "description": "ბათუმში ზღვისპირა სახლები, თანამედროვე რეზიდენციები და არქიტექტურული პროექტები.",
+        "email": "hello@SeaHomes.ge",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Batumi",
+          "addressCountry": "GE"
+        }
+      }
+    </script>
+    <link rel="preload" as="image" href="nikas-coast.jpg" fetchpriority="high">
+  </head>
+  <body class="m-0 bg-ivory font-sans text-navy antialiased selection:bg-sea selection:text-navy-deep">
+    <a class="skip-link fixed left-2 top-2 z-[100] -translate-y-[180%] bg-navy px-4 py-3 text-white focus:translate-y-0" href="#main-content">გადადით მთავარ შინაარსზე</a>
+    <header class="site-header fixed z-10 top-5 right-[4.1%] left-[4.1%] flex min-h-[76px] items-center justify-between border border-[rgba(19,45,73,0.08)] bg-[rgba(242,247,251,0.95)] px-[clamp(20px,3vw,44px)] shadow-[0_8px_36px_rgba(12,33,57,0.09)] backdrop-blur-[15px] max-[1050px]:top-3 max-[1050px]:right-[3.5%] max-[1050px]:left-[3.5%] max-[1050px]:min-h-[67px] max-[1050px]:px-[19px] max-[560px]:top-[9px] max-[560px]:right-[4%] max-[560px]:left-[4%] max-[560px]:min-h-[63px]">
+      <a class="brand inline-flex items-center gap-[11px]" href="#home" aria-label="SeaHomes — მთავარი გვერდი">
+        <span class="brand-mark grid size-[37px] place-items-center border border-sea-deep font-display text-[.82rem] font-semibold tracking-[-.15em] text-navy max-[1050px]:size-[33px] [&>span]:text-sea-deep" aria-hidden="true">S<span>H</span></span>
+        <span class="brand-copy grid gap-1 [&>span]:font-display [&>span]:text-[.81rem] [&>span]:font-bold [&>span]:tracking-[.12em] [&>small]:text-muted [&>small]:text-[.46rem] [&>small]:font-semibold [&>small]:tracking-[.22em] max-[560px]:[&>span]:text-[.72rem] max-[560px]:[&>small]:text-[.41rem]"><span>SEAHOMES</span><small>COASTAL PROPERTY</small></span>
+      </a>
+
+      <button class="menu-toggle hidden group max-[1050px]:grid max-[1050px]:size-[42px] max-[1050px]:place-content-center max-[1050px]:gap-[6px] max-[1050px]:border-0 max-[1050px]:bg-transparent max-[1050px]:cursor-pointer [&>span]:h-px [&>span]:w-[22px] [&>span]:bg-navy [&>span]:transition-transform [&>span]:duration-200 [&>span:first-child]:group-aria-expanded:translate-y-[3.5px] [&>span:first-child]:group-aria-expanded:rotate-45 [&>span:last-child]:group-aria-expanded:-translate-y-[3.5px] [&>span:last-child]:group-aria-expanded:-rotate-45" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="მენიუს გახსნა">
+        <span></span><span></span>
+      </button>
+
+      <nav class="site-nav flex items-center gap-[clamp(10px,2vw,28px)] max-[1050px]:absolute max-[1050px]:top-[calc(100%+6px)] max-[1050px]:right-0 max-[1050px]:left-0 max-[1050px]:hidden max-[1050px]:items-stretch max-[1050px]:gap-0 max-[1050px]:border max-[1050px]:border-[rgba(19,45,73,0.1)] max-[1050px]:bg-ivory max-[1050px]:px-[17px] max-[1050px]:pt-2 max-[1050px]:pb-[14px] max-[1050px]:shadow-[0_15px_30px_rgba(12,33,57,0.12)] max-[1050px]:[&.is-open]:flex max-[1050px]:[&.is-open]:flex-col [&>a]:text-navy [&>a]:text-[.7rem] [&>a]:font-semibold [&>a:hover]:text-sea-deep [&>a:hover]:-translate-y-0.5 min-[1500px]:[&>a:hover]:translate-y-0 max-[1050px]:[&>a:not(.nav-contact)]:border-b max-[1050px]:[&>a:not(.nav-contact)]:border-[rgba(19,45,73,0.19)] max-[1050px]:[&>a:not(.nav-contact)]:py-[15px]" id="site-nav" aria-label="მთავარი ნავიგაცია">
+        <a href="#portfolio" data-i18n="projects">პროექტები</a>
+        <a href="#about" data-i18n="aboutNav">ჩვენ შესახებ</a>
+        <a href="#advantages" data-i18n="advantagesNav">უპირატესობები</a>
+        <a href="#locations" data-i18n="locationsNav">ლოკაციები</a>
+        <button class="language-toggle min-w-[42px] h-[42px] border border-[rgba(19,45,73,0.16)] bg-transparent text-navy text-[.68rem] font-bold tracking-[.08em] transition-colors duration-200 hover:bg-navy hover:text-sea cursor-pointer max-[1050px]:absolute max-[1050px]:right-[73px] max-[1050px]:top-3" type="button" data-language-toggle aria-label="Switch to English">EN</button>
+        <a class="nav-auth whitespace-nowrap text-navy text-[.7rem] font-bold" href="auth.html" data-i18n="authNav">შესვლა</a>
+        <div class="nav-actions flex items-center gap-2 max-[1050px]:mt-[11px] max-[1050px]:w-full max-[1050px]:gap-2">
+          <button class="nav-cart inline-flex min-h-[43px] items-center justify-center gap-2 border border-sea-deep px-[14px] text-[.7rem] font-bold text-navy transition-colors hover:bg-sea cursor-pointer max-[1050px]:min-h-[45px] max-[1050px]:flex-1 max-[1050px]:min-w-0" type="button" data-cart-open aria-haspopup="dialog" aria-controls="shopping-cart" aria-label="კალათა"><span aria-hidden="true">🛒</span><span data-i18n="cartLabel">კალათა</span><span data-cart-count class="grid min-w-5 h-5 place-items-center rounded-full bg-navy px-1 text-[.6rem] text-ivory">0</span></button>
+          <a class="nav-register inline-flex min-h-[43px] items-center justify-center whitespace-nowrap border border-sea-deep px-[14px] text-navy! text-[.7rem] font-bold hover:bg-sea hover:text-navy! max-[1050px]:min-h-[45px] max-[1050px]:flex-1 max-[1050px]:min-w-0" href="auth.html?mode=register" data-i18n="registerNav">რეგისტრაცია</a>
+          <a class="nav-contact flex min-w-[145px] min-h-[43px] items-center justify-center gap-[15px] bg-navy text-sea transition-[background,color,transform,box-shadow] duration-200 hover:bg-navy-deep hover:text-sea-light hover:shadow-[0_7px_18px_rgba(12,33,57,0.2)] max-[1050px]:min-h-[45px] max-[1050px]:flex-1 max-[1050px]:min-w-0 [&_span]:text-base" href="contact.html" data-i18n="contactNav">კონტაქტი <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <dialog id="shopping-cart" class="fixed inset-0 m-auto max-h-[85vh] w-[min(92vw,560px)] max-w-none overflow-y-auto border border-[rgba(19,45,73,0.19)] bg-ivory p-0 text-navy shadow-[0_20px_70px_rgba(12,33,57,0.3)] backdrop:bg-[rgba(12,33,57,0.58)] [&:not([open])]:hidden" aria-labelledby="cart-title">
+      <div class="p-6 sm:p-8">
+        <div class="mb-6 flex items-center justify-between gap-4 border-b border-[rgba(19,45,73,0.19)] pb-4">
+          <h2 id="cart-title" class="m-0 font-display text-2xl font-medium" data-i18n="cartTitle">შენი კალათა</h2>
+          <button class="grid size-10 place-items-center border border-[rgba(19,45,73,0.19)] bg-transparent text-xl hover:bg-paper cursor-pointer" type="button" data-cart-close aria-label="დახურვა">×</button>
+        </div>
+        <p id="cart-empty" class="my-8 text-muted" data-i18n="cartEmpty">კალათა ცარიელია.</p>
+        <ul id="cart-items" class="m-0 list-none space-y-3 p-0" aria-label="კალათაში დამატებული პროექტები"></ul>
+        <ul class="hidden">
+          <li class="flex items-center justify-between gap-4 border-b border-[rgba(19,45,73,0.12)] py-3" data-cart-item-template hidden>
+            <span class="font-display text-sm" data-cart-item-name></span>
+            <button class="shrink-0 border border-[rgba(19,45,73,0.19)] px-3 py-2 text-[.62rem] font-bold text-muted hover:bg-paper cursor-pointer" type="button" data-cart-remove data-i18n="cartRemove">წაშლა</button>
+          </li>
+        </ul>
+        <p id="cart-status" class="min-h-6 text-[.7rem] font-semibold text-sea-deep" role="status" aria-live="polite"></p>
+        <a id="cart-contact-link" class="mt-4 inline-flex min-h-[46px] items-center justify-between gap-5 bg-navy px-4 text-[.68rem] font-bold text-sea hover:bg-navy-deep" href="contact.html" data-i18n="cartContact">შეკითხვის გაგრძელება <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+
+    <main id="main-content">
+      <section class="hero relative flex min-h-[max(740px,min(100svh,940px))] items-end overflow-hidden bg-paper px-[8.1%] pb-[117px] max-[1050px]:min-h-[max(760px,100svh)] max-[1050px]:px-[5.5%] max-[1050px]:pb-[99px] max-[560px]:min-h-[max(740px,100svh)] max-[560px]:px-[19px] max-[560px]:pb-[95px] [&_h1]:relative [&_h1]:z-[1] [&_h1]:m-0 [&_h1]:max-w-[900px] [&_h1]:font-display [&_h1]:font-medium [&_h1]:tracking-[-.055em] [&_h1]:text-ivory [&_h1]:text-[clamp(2.7rem,6.2vw,6rem)] [&_h1]:leading-[1.2] [&_h1_em]:text-sea-light [&_h1_em]:not-italic max-[1050px]:[&_h1]:text-[clamp(2.4rem,8.3vw,4.3rem)] max-[560px]:[&_h1]:text-[clamp(2rem,8vw,3rem)]" id="home" aria-labelledby="hero-title">
+        <img class="hero-photo absolute inset-0 h-full w-full object-cover object-[center_48%] max-[1050px]:object-[56%_center] max-[560px]:object-[60%_center]" src="nikas-coast.jpg" alt="ზღვის პირას, მწვანე კონცხზე განთავსებული თანამედროვე სახლი და აუზი" fetchpriority="high" decoding="async">
+        <div class="hero-shade absolute inset-0 h-full w-full bg-[linear-gradient(90deg,rgba(12,33,57,0.66)_0%,rgba(12,33,57,0.35)_58%,rgba(12,33,57,0.08)_100%)] max-[560px]:bg-[linear-gradient(0deg,rgba(12,33,57,0.66)_0%,rgba(12,33,57,0.27)_62%,rgba(12,33,57,0.06)_100%)]" aria-hidden="true"></div>
+        <div class="hero-content relative z-[1] w-full max-w-[900px] max-[1050px]:max-w-[540px] max-[1050px]:p-[clamp(25px,6vw,43px)]">
+          <h1 id="hero-title" data-i18n-html="heroTitle">ზღვისპირა ცხოვრება<br><em>შენი მშვიდი მომავალი</em></h1>
+        </div>
+        <div class="hero-bottom absolute right-[8.1%] bottom-[33px] left-[8.1%] flex items-center justify-between bg-[rgba(242,247,251,0.96)] px-[17px] py-3 text-navy text-[.55rem] font-semibold tracking-[.13em] uppercase max-[1050px]:right-[5.5%] max-[1050px]:left-[5.5%] max-[560px]:right-[19px] max-[560px]:bottom-[25px] max-[560px]:left-[19px] max-[560px]:text-[.47rem]">
+          <span class="hero-scroll flex items-center gap-[11px] [&>span]:h-px [&>span]:w-[31px] [&>span]:bg-sea-deep"><span></span> დაათვალიერე</span>
+          <span class="hero-edition max-[560px]:max-w-[145px] max-[560px]:text-right [&_i]:px-[7px] [&_i]:text-sea-deep [&_i]:not-italic">არჩეული სანაპირო მისამართები <i>·</i> 2026</span>
+        </div>
+      </section>
+
+      <section class="about section-shell grid grid-cols-[1fr_.86fr] items-center gap-[clamp(43px,8vw,112px)] bg-navy-deep border border-[rgba(19,45,73,0.19)] rounded-2xl mx-auto my-8 w-[calc(100%-32px)] max-w-[1200px] px-10 pt-[clamp(40px,5vw,72px)] pb-10 shadow-[0_10px_30px_rgba(19,45,73,0.12)] max-[1050px]:grid-cols-[1fr_.9fr] max-[1050px]:gap-[35px] max-[1050px]:pt-[82px] max-[560px]:my-4 max-[560px]:grid-cols-1 max-[560px]:gap-[35px] max-[560px]:px-5 max-[560px]:pt-[70px] max-[560px]:pb-5" id="about" aria-labelledby="about-title">
+        <div class="about-photo-wrap relative min-w-0">
+          <img class="about-photo h-[clamp(370px,48vw,620px)] object-cover object-[51%_center] max-[1050px]:h-[clamp(350px,55vw,490px)] max-[560px]:h-[min(103vw,420px)]" src="nikas-coast.jpg" alt="თანამედროვე ზღვისპირა სახლის კერძო აუზი" loading="lazy" decoding="async">
+          <div class="about-photo-tag absolute right-[-18px] bottom-[25px] grid min-w-[171px] gap-1 bg-sea px-[18px] py-[13px] text-navy-deep max-[1050px]:right-[-10px] max-[560px]:right-[-6px] max-[560px]:bottom-[13px] max-[560px]:min-w-[155px] [&>span:first-child]:font-display [&>span:first-child]:text-[1.34rem] [&>span:last-child]:text-[.52rem] [&>span:last-child]:font-semibold"><span>ზღვასთან</span><span>ყოველი დღე სხვა ხედით</span></div>
+        </div>
+        <div class="about-copy pt-[18px] max-[560px]:px-0 max-[560px]:pt-0 max-[560px]:pb-3 [&_h2]:m-0 [&_h2]:mb-[23px] [&_h2]:font-display [&_h2]:font-medium [&_h2]:tracking-[-.055em] [&_h2]:text-sea [&_h2]:text-[clamp(2.65rem,5vw,4.5rem)] [&_h2]:leading-[1.37] [&_h2_em]:text-sea [&_h2_em]:not-italic [&_p:not(.eyebrow)]:max-w-[410px] [&_p:not(.eyebrow)]:text-[#c4deed] [&_p:not(.eyebrow)]:text-[.77rem] [&_p:not(.eyebrow)]:leading-[2.1] max-[1050px]:[&_h2]:text-[clamp(2.2rem,5.2vw,3.4rem)] max-[560px]:[&_h2]:text-[clamp(2.6rem,11vw,3.5rem)] max-[560px]:[&_p:not(.eyebrow)]:text-[.72rem]">
+          <h2 id="about-title" data-i18n-html="aboutTitle">ჩვენ გვჯერა<br><em>კარგი ადგილის</em><br>ძალის.</h2>
+          <p data-i18n="aboutText">SeaHomes აერთიანებს არქიტექტურას, ზღვასთან სიახლოვესა და გააზრებულ დეტალებს. ჩვენი მიზანია, თითოეული სახლი მხოლოდ ლამაზი მისამართი კი არა — ყოველდღიური სიმშვიდის ადგილი იყოს.</p>
+          <div class="about-signature mt-[26px] flex items-center gap-[13px] font-display text-sea text-[.7rem]"><span class="signature-line h-px w-[29px] bg-sea"></span><span data-i18n="signature">ადგილი შენთვის. ზღვისპირას.</span></div>
+          <a class="text-link mt-7 inline-flex items-center gap-[14px] border-b border-[rgba(89,184,232,0.7)] pb-2 text-sea text-[.67rem] font-bold transition-transform duration-200 hover:-translate-y-0.5 min-[1500px]:hover:translate-y-0 [&_span]:text-[.96rem]" href="#contact"><span data-i18n="learnMore">გაიგე მეტი</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="advantages section-shell bg-paper border border-[rgba(19,45,73,0.19)] rounded-2xl mx-auto my-8 w-[calc(100%-32px)] max-w-[1200px] p-10 shadow-[0_10px_30px_rgba(19,45,73,0.12)] max-[560px]:my-4 max-[560px]:rounded-xl max-[560px]:p-5" id="advantages" aria-labelledby="advantages-title">
+        <div class="section-heading mb-[clamp(28px,4vw,52px)] flex items-end justify-between gap-[42px] max-[1050px]:items-start max-[1050px]:gap-[18px] max-[560px]:block [&_h2]:m-0 [&_h2]:font-display [&_h2]:font-medium [&_h2]:tracking-[-.055em] [&_h2]:text-[clamp(2.4rem,5vw,4.5rem)] [&_h2]:leading-[1.24] [&_h2_em]:text-sea-deep [&_h2_em]:not-italic max-[1050px]:[&_h2]:text-[clamp(2.3rem,6.2vw,3.8rem)] max-[560px]:[&_h2]:mt-0 max-[560px]:[&_h2]:text-[clamp(2.2rem,9vw,3.05rem)]">
+          <div>
+            <h2 id="advantages-title" data-i18n-html="advantagesTitle">მეტი, ვიდრე<br><em>მისამართი.</em></h2>
+          </div>
+          <p class="section-intro mb-[7px] max-w-[337px] text-muted text-[.76rem] leading-[2] max-[1050px]:max-w-[255px] max-[1050px]:pt-6 max-[1050px]:text-[.7rem] max-[560px]:mt-[14px] max-[560px]:max-w-[390px] max-[560px]:p-0 max-[560px]:text-[.69rem] max-[560px]:leading-[1.9]" data-i18n="advantagesIntro">SeaHomes-ში ყოველი დეტალი შექმნილია იმისთვის, რომ ზღვასთან ცხოვრება კომფორტული, მშვიდი და განსაკუთრებული იყოს.</p>
+        </div>
+
+        <div class="advantages-grid grid grid-cols-3 gap-5 max-[1050px]:gap-[14px] max-[560px]:grid-cols-1 max-[560px]:gap-3">
+          <article class="advantage-card min-h-[250px] border-t-2 border-sea-deep bg-ivory px-[25px] pt-[26px] pb-6 transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[1050px]:px-[18px] max-[1050px]:py-[22px] max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.71rem] [&_p]:leading-[1.9] max-[1050px]:[&_h3]:text-[.94rem] max-[1050px]:[&_p]:text-[.66rem] max-[560px]:[&_h3]:mt-[18px] max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base max-[560px]:[&_p]:max-w-[420px] max-[560px]:[&_p]:text-[.69rem]">
+            <span class="advantage-number font-display text-sea-deep text-[.72rem]">01</span>
+            <h3 data-i18n="advantage1Title">ზღვა შენთან ახლოს</h3>
+            <p data-i18n="advantage1Text">სანაპიროსთან სიახლოვე ყოველდღიურობას დასვენების რიტმსა და ჰორიზონტის უსასრულო ხედს სძენს.</p>
+          </article>
+          <article class="advantage-card min-h-[250px] border-t-2 border-sea-deep bg-ivory px-[25px] pt-[26px] pb-6 transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[1050px]:px-[18px] max-[1050px]:py-[22px] max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.71rem] [&_p]:leading-[1.9] max-[1050px]:[&_h3]:text-[.94rem] max-[1050px]:[&_p]:text-[.66rem] max-[560px]:[&_h3]:mt-[18px] max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base max-[560px]:[&_p]:max-w-[420px] max-[560px]:[&_p]:text-[.69rem]">
+            <span class="advantage-number font-display text-sea-deep text-[.72rem]">02</span>
+            <h3 data-i18n="advantage2Title">არქიტექტურა ხასიათით</h3>
+            <p data-i18n="advantage2Text">თანამედროვე ფორმები, ბუნებრივი გარემო და გააზრებული დეტალები ერთიან, გამორჩეულ სივრცეს ქმნის.</p>
+          </article>
+          <article class="advantage-card min-h-[250px] border-t-2 border-sea-deep bg-ivory px-[25px] pt-[26px] pb-6 transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[1050px]:px-[18px] max-[1050px]:py-[22px] max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-7 [&_h3]:mb-3 [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.71rem] [&_p]:leading-[1.9] max-[1050px]:[&_h3]:text-[.94rem] max-[1050px]:[&_p]:text-[.66rem] max-[560px]:[&_h3]:mt-[18px] max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base max-[560px]:[&_p]:max-w-[420px] max-[560px]:[&_p]:text-[.69rem]">
+            <span class="advantage-number font-display text-sea-deep text-[.72rem]">03</span>
+            <h3 data-i18n="advantage3Title">შერჩეული სიმშვიდე</h3>
+            <p data-i18n="advantage3Text">კერძო და მყუდრო გარემო გაძლევს შესაძლებლობას, ქალაქთან ახლოს იყო და საკუთარ ტემპში იცხოვრო.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="locations section-shell bg-paper border border-[rgba(19,45,73,0.19)] rounded-2xl mx-auto my-8 w-[calc(100%-32px)] max-w-[1200px] p-10 shadow-[0_10px_30px_rgba(19,45,73,0.12)] max-[560px]:my-4 max-[560px]:rounded-xl max-[560px]:p-5" id="locations" aria-labelledby="locations-title">
+        <div class="section-heading mb-[clamp(28px,4vw,52px)] flex items-end justify-between gap-[42px] max-[1050px]:items-start max-[1050px]:gap-[18px] max-[560px]:block [&_h2]:m-0 [&_h2]:font-display [&_h2]:font-medium [&_h2]:tracking-[-.055em] [&_h2]:text-[clamp(2.4rem,5vw,4.5rem)] [&_h2]:leading-[1.24] [&_h2_em]:text-sea-deep [&_h2_em]:not-italic max-[1050px]:[&_h2]:text-[clamp(2.3rem,6.2vw,3.8rem)] max-[560px]:[&_h2]:mt-0 max-[560px]:[&_h2]:text-[clamp(2.2rem,9vw,3.05rem)]">
+          <div>
+            <h2 id="locations-title" data-i18n-html="locationsTitle">იპოვე შენი<br><em>სანაპირო.</em></h2>
+          </div>
+          <p class="section-intro mb-[7px] max-w-[337px] text-muted text-[.76rem] leading-[2] max-[1050px]:max-w-[255px] max-[1050px]:pt-6 max-[1050px]:text-[.7rem] max-[560px]:mt-[14px] max-[560px]:max-w-[390px] max-[560px]:p-0 max-[560px]:text-[.69rem] max-[560px]:leading-[1.9]" data-i18n="locationsIntro">სამი განსხვავებული მისამართი — ზღვისპირა სიმშვიდიდან ქალაქის ენერგიამდე. აირჩიე გარემო, რომელიც შენს რიტმს შეესაბამება.</p>
+        </div>
+
+        <div class="location-grid grid grid-cols-3 gap-5 max-[560px]:grid-cols-1 max-[560px]:gap-3">
+          <article class="location-card min-h-[205px] border border-[rgba(19,45,73,0.19)] bg-paper p-[25px] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea-deep hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-[31px] [&_h3]:mb-[11px] [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.69rem] [&_p]:leading-[1.9] max-[560px]:[&_h3]:mt-5 max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base">
+            <span class="location-number text-sea-deep text-[.55rem] font-bold tracking-[.06em]" data-i18n="location1Number">01 / მწვანე კონცხი</span>
+            <h3 data-i18n="location1Title">ბუნებასთან ახლოს</h3>
+            <p data-i18n="location1Text">მწვანე გარემო და მშვიდი სანაპირო ყოველდღიური განტვირთვისთვის.</p>
+          </article>
+          <article class="location-card min-h-[205px] border border-[rgba(19,45,73,0.19)] bg-paper p-[25px] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea-deep hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-[31px] [&_h3]:mb-[11px] [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.69rem] [&_p]:leading-[1.9] max-[560px]:[&_h3]:mt-5 max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base">
+            <span class="location-number text-sea-deep text-[.55rem] font-bold tracking-[.06em]" data-i18n="location2Number">02 / გონიო</span>
+            <h3 data-i18n="location2Title">სანაპიროს საკუთარი რიტმი</h3>
+            <p data-i18n="location2Text">ზღვასთან სიახლოვე და სივრცე, სადაც დღე უფრო ნელა მიედინება.</p>
+          </article>
+          <article class="location-card min-h-[205px] border border-[rgba(19,45,73,0.19)] bg-paper p-[25px] transition-[transform,box-shadow,border-color] duration-[250ms] hover:-translate-y-[5px] hover:border-sea-deep hover:shadow-[0_12px_25px_rgba(12,33,57,0.1)] min-[1500px]:hover:translate-y-0 max-[560px]:min-h-0 max-[560px]:p-[21px] [&_h3]:mt-[31px] [&_h3]:mb-[11px] [&_h3]:font-display [&_h3]:text-[1.08rem] [&_h3]:font-medium [&_p]:m-0 [&_p]:max-w-[330px] [&_p]:text-muted [&_p]:text-[.69rem] [&_p]:leading-[1.9] max-[560px]:[&_h3]:mt-5 max-[560px]:[&_h3]:mb-[9px] max-[560px]:[&_h3]:text-base">
+            <span class="location-number text-sea-deep text-[.55rem] font-bold tracking-[.06em]" data-i18n="location3Number">03 / ბათუმის ბულვარი</span>
+            <h3 data-i18n="location3Title">ქალაქი შენს გვერდით</h3>
+            <p data-i18n="location3Text">ქალაქის ცხოვრება, ზღვის ჰორიზონტი და ყველაფერი ახლოს.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact-section section-shell bg-navy-deep px-[8.1%] max-[1050px]:px-[6%] max-[560px]:px-[21px] min-[1500px]:px-[max(8.1%,calc((100vw-1330px)/2))]" id="contact" aria-labelledby="contact-title">
+        <div class="contact-band relative flex min-h-[236px] items-center justify-between gap-7 overflow-hidden border-t border-[rgba(242,247,251,0.17)] py-10 max-[560px]:min-h-0 max-[560px]:flex-col max-[560px]:items-start max-[560px]:gap-[19px] max-[560px]:py-8 [&_h2]:relative [&_h2]:z-[1] [&_h2]:m-0 [&_h2]:font-display [&_h2]:font-medium [&_h2]:tracking-[-.055em] [&_h2]:text-ivory [&_h2]:text-[clamp(2rem,4.1vw,3.8rem)] [&_h2]:leading-[1.35] [&_h2_em]:text-sea [&_h2_em]:not-italic max-[560px]:[&_h2]:text-[clamp(1.9rem,8vw,2.75rem)]">
+          <div><h2 id="contact-title" data-i18n-html="contactTitle">ვიპოვოთ შენი <em>ადგილი.</em></h2></div>
+          <a class="button button-blue inline-flex min-h-[51px] items-center justify-between gap-6 px-5 text-[.67rem] font-bold transition-[color,background,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(12,33,57,0.16)] min-[1500px]:hover:translate-y-0 [&_span]:text-base relative z-[1] shrink-0 bg-sea text-navy-deep hover:bg-sea-light" href="contact.html"><span data-i18n="contactUs">დაგვიკავშირდი</span> <span aria-hidden="true">↗</span></a>
+          <span class="contact-decoration pointer-events-none absolute right-[7%] bottom-[-78px] font-display text-[14rem] leading-none text-[rgba(89,184,232,0.055)] max-[560px]:right-[-2%] max-[560px]:bottom-[-39px] max-[560px]:text-[9rem]" aria-hidden="true">NH</span>
+        </div>
+
+      </section>
+
+      <section class="portfolio section-shell project-book bg-paper border border-[rgba(19,45,73,0.19)] rounded-2xl mx-auto my-8 w-[calc(100%-32px)] max-w-[1360px] px-[clamp(28px,5vw,72px)] py-[clamp(28px,5vw,72px)] shadow-[0_10px_30px_rgba(19,45,73,0.12)] max-[560px]:my-[18px] max-[560px]:w-[calc(100%-24px)] max-[560px]:px-4 max-[560px]:py-[22px] [&_.section-heading]:mb-[clamp(28px,4vw,52px)] my-[clamp(24px,5vw,68px)]" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="section-heading mb-[clamp(28px,4vw,52px)] flex items-end justify-between gap-[42px] max-[1050px]:items-start max-[1050px]:gap-[18px] max-[560px]:block [&_h2]:m-0 [&_h2]:font-display [&_h2]:font-medium [&_h2]:tracking-[-.055em] [&_h2]:text-[clamp(2.4rem,5vw,4.5rem)] [&_h2]:leading-[1.24] [&_h2_em]:text-sea-deep [&_h2_em]:not-italic max-[1050px]:[&_h2]:text-[clamp(2.3rem,6.2vw,3.8rem)] max-[560px]:[&_h2]:mt-0 max-[560px]:[&_h2]:text-[clamp(2.2rem,9vw,3.05rem)]">
+          <div>
+            <h2 id="portfolio-title" data-i18n-html="portfolioTitle">გადაფურცლე <em>სანაპიროს გვერდები.</em></h2>
+          </div>
+          <p class="section-intro mb-[7px] max-w-[337px] text-muted text-[.76rem] leading-[2] max-[1050px]:max-w-[255px] max-[1050px]:pt-6 max-[1050px]:text-[.7rem] max-[560px]:mt-[14px] max-[560px]:max-w-[390px] max-[560px]:p-0 max-[560px]:text-[.69rem] max-[560px]:leading-[1.9]" data-i18n="portfolioIntro">თითოეულ გვერდზე ოთხი განსხვავებული სახლია. გამოიყენე ისრები ან გვერდის ნომრები და დაათვალიერე ყველა ფოტო.</p>
+        </div>
+
+        <div class="project-grid grid grid-cols-1 items-start gap-[clamp(14px,2vw,25px)] max-[600px]:grid-cols-1 [&.is-paginated]:grid-cols-1 [&.is-paginated_.project-card]:mx-auto [&.is-paginated_.project-card]:w-full [&.is-paginated_.project-card]:max-w-[840px] [&.is-paginated_.project-card[hidden]]:hidden [&_.project-page[hidden]]:hidden [&.is-paginated]:[perspective:1600px]">
+          <section class="project-page block [&[hidden]]:hidden" data-page="1" aria-label="პროექტების გვერდი 1">
+            <p class="project-page-label mb-[17px] mt-0 flex items-baseline gap-[9px] text-sea-deep text-[.62rem] font-bold tracking-[.08em] [&>span]:text-muted [&>span]:font-normal" data-i18n="page1Label">გვერდი 01 <span>/ 03</span> · ზღვისპირა სახლები</p>
+            <div class="project-page-grid grid grid-cols-2 gap-[clamp(14px,2vw,25px)] max-[560px]:grid-cols-1">
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="dromen">
+                <div class="project-image project-image-estate relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=დრომენის რეზიდენცია" aria-label="დრომენის რეზიდენციის შესახებ დაკავშირება">
+                    <img src="dromen-estate.jpg" alt="დრომენის რეზიდენცია — აერო ხედი აუზითა და მწვანე ბაღით" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">კერძო რეზიდენცია · მწვანე კონცხი</span>
+                  <h3>დრომენის რეზიდენცია</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">აუზიანი ეზო და მშვიდი სანაპირო ცხოვრების რიტმი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="aalto">
+                <div class="project-image project-image-residence relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=ალტოს სახლი" aria-label="ალტოს სახლის შესახებ დაკავშირება">
+                    <img src="aalto-residence.jpg" alt="ალტოს სახლი — ტერასა, აუზი და ზღვისპირა არქიტექტურა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">სანაპირო სახლი · გონიო</span>
+                  <h3>ალტოს სახლი</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">ტერასა, აუზი და თანამედროვე ზღვისპირა არქიტექტურა.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="belva">
+                <div class="project-image project-image-penthouse relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=ბელვას პენტჰაუსი" aria-label="ბელვას პენტჰაუსის შესახებ დაკავშირება">
+                    <img src="belva-penthouse.jpg" alt="ბელვას პენტჰაუსი — ნათელი ინტერიერი პანორამული ფანჯრებით" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">პენტჰაუსი · ბათუმის ბულვარი</span>
+                  <h3>ბელვას პენტჰაუსი</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">ნათელი ინტერიერი და პანორამული ფანჯრები.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-04">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 04" aria-label="სანაპირო სახლი 04">
+                    <img src="coastal-home-04.jpg" alt="სანაპირო სახლი 04 — ზღვისპირა არქიტექტურა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">სანაპირო რეზიდენცია · თანამედროვე არქიტექტურა</span>
+                  <h3>სანაპირო სახლი 04</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">ზღვისპირა სახლის განსხვავებული არქიტექტურული მაგალითი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="project-page block [&[hidden]]:hidden" data-page="2" aria-label="პროექტების გვერდი 2" hidden>
+            <p class="project-page-label mb-[17px] mt-0 flex items-baseline gap-[9px] text-sea-deep text-[.62rem] font-bold tracking-[.08em] [&>span]:text-muted [&>span]:font-normal" data-i18n="page2Label">გვერდი 02 <span>/ 03</span> · ახალი მისამართები</p>
+            <div class="project-page-grid grid grid-cols-2 gap-[clamp(14px,2vw,25px)] max-[560px]:grid-cols-1">
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-05">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 05" aria-label="სანაპირო სახლი 05">
+                    <img src="coastal-home-05.jpg" alt="სანაპირო სახლი 05 — თანამედროვე ვილა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">თანამედროვე ვილა · ზღვისპირა მისამართი</span>
+                  <h3>სანაპირო სახლი 05</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">თანამედროვე ფორმებისა და სანაპირო გარემოს ვიზუალური მაგალითი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-06">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 06" aria-label="სანაპირო სახლი 06">
+                    <img src="coastal-home-06.jpg" alt="სანაპირო სახლი 06 — ზღვისპირა რეზიდენცია" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">ზღვისპირა რეზიდენცია · თანამედროვე არქიტექტურა</span>
+                  <h3>სანაპირო სახლი 06</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">დამოუკიდებელი სახლის კიდევ ერთი განსხვავებული ვიზუალური მაგალითი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-07">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 07" aria-label="სანაპირო სახლი 07">
+                    <img src="coastal-home-07.jpg" alt="სანაპირო სახლი 07 — კერძო რეზიდენცია" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">კერძო სახლი · მშვიდი ლოკაცია</span>
+                  <h3>სანაპირო სახლი 07</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">სანაპირო სახლის დაგეგმარებისა და იერსახის იდეა.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-08">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 08" aria-label="სანაპირო სახლი 08">
+                    <img src="coastal-home-08.jpg" alt="სანაპირო სახლი 08 — ვილა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">ვილა · ზღვისპირა საცხოვრებელი</span>
+                  <h3>სანაპირო სახლი 08</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">ზღვასთან ცხოვრების განსხვავებული არქიტექტურული განწყობა.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="project-page block [&[hidden]]:hidden" data-page="3" aria-label="პროექტების გვერდი 3" hidden>
+            <p class="project-page-label mb-[17px] mt-0 flex items-baseline gap-[9px] text-sea-deep text-[.62rem] font-bold tracking-[.08em] [&>span]:text-muted [&>span]:font-normal" data-i18n="page3Label">გვერდი 03 <span>/ 03</span> · არქიტექტურის იდეები</p>
+            <div class="project-page-grid grid grid-cols-2 gap-[clamp(14px,2vw,25px)] max-[560px]:grid-cols-1">
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-09">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 09" aria-label="სანაპირო სახლი 09">
+                    <img src="coastal-home-09.jpg" alt="სანაპირო სახლი 09 — თანამედროვე არქიტექტურა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">ზღვისპირა სახლი · თანამედროვე არქიტექტურა</span>
+                  <h3>სანაპირო სახლი 09</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">სანაპირო გარემოს თანამედროვე არქიტექტურასთან შერწყმის მაგალითი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-10">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 10" aria-label="სანაპირო სახლი 10">
+                    <img src="coastal-home-10.jpg" alt="სანაპირო სახლი 10 — თანამედროვე რეზიდენცია" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">თანამედროვე რეზიდენცია · ზღვისპირა საცხოვრებელი</span>
+                  <h3>სანაპირო სახლი 10</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">საცხოვრებელი სივრცის განსხვავებული არქიტექტურული ხედვა.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-11">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 11" aria-label="სანაპირო სახლი 11">
+                    <img src="coastal-home-11.jpg" alt="სანაპირო სახლი 11 — კერძო ვილა" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">კერძო ვილა · სანაპირო კონცეფცია</span>
+                  <h3>სანაპირო სახლი 11</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">კერძო სახლის კონცეფცია მშვიდი სანაპირო გარემოსთვის.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+              <article class="project-card group flex min-w-0 flex-col bg-ivory transition-[transform,box-shadow] duration-300 hover:-translate-y-[5px] hover:shadow-[0_14px_28px_rgba(12,33,57,0.12)] [&_img]:transition-transform [&_img]:duration-[650ms] [&_img]:ease-[cubic-bezier(.2,.65,.3,1)] group-hover:[&_img]:scale-[1.045] min-[1500px]:hover:translate-y-0 min-[1500px]:group-hover:[&_img]:scale-100" data-favorite-id="coast-12">
+                <div class="project-image relative h-[clamp(220px,24vw,320px)] min-h-[220px] min-w-0 w-full overflow-hidden bg-paper max-[800px]:h-[clamp(320px,72vw,480px)] max-[800px]:min-h-[320px] max-[560px]:h-[260px] max-[560px]:min-h-[260px] [&>a]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                  <a class="project-card-link block h-full" href="contact.html?property=სანაპირო სახლი 12" aria-label="სანაპირო სახლი 12">
+                    <img src="coastal-home-12.jpg" alt="სანაპირო სახლი 12 — ზღვისპირა რეზიდენცია" loading="lazy" decoding="async">
+                  </a>
+                  <button class="favorite-toggle absolute right-[14px] top-[14px] z-[1] grid size-10 place-items-center rounded-full border-0 bg-ivory p-0 text-navy text-[1.35rem] leading-none opacity-0 pointer-events-none -translate-y-[6px] transition-[background,color,opacity,transform] duration-200 cursor-pointer hover:bg-sea hover:text-navy-deep max-[1050px]:pointer-events-auto max-[1050px]:translate-y-0 max-[1050px]:opacity-100 aria-pressed:opacity-100 aria-pressed:pointer-events-auto aria-pressed:translate-y-0 aria-pressed:bg-sea aria-pressed:text-[#9e3434] group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0" type="button" data-favorite-toggle aria-pressed="false" aria-label="რჩეულებში დამატება">♡</button>
+                </div>
+                <div class="project-caption flex flex-col items-start gap-[10px] px-[19px] pt-[17px] pb-[22px] max-[800px]:px-[clamp(22px,5vw,40px)] max-[800px]:py-[30px] max-[560px]:gap-4 max-[560px]:px-[18px] max-[560px]:py-6 [&_h3]:m-0 [&_h3]:font-display [&_h3]:text-[clamp(1rem,1.8vw,1.5rem)] [&_h3]:font-medium [&_h3]:leading-[1.4] max-[560px]:[&_h3]:text-[.94rem]">
+                  <span class="project-type mb-0 block text-sea-deep text-[.54rem] font-bold tracking-[.055em] max-[560px]:text-[.54rem]">სანაპირო რეზიდენცია · თანამედროვე საცხოვრებელი</span>
+                  <h3>სანაპირო სახლი 12</h3>
+                  <p class="project-description m-0 text-muted text-[.67rem] leading-[1.75] max-[560px]:text-[.7rem]">ზღვისპირა საცხოვრებლის კიდევ ერთი განსხვავებული მაგალითი.</p>
+                  <button class="mt-2 inline-flex items-center gap-2 border border-sea-deep px-3 py-2 text-[.62rem] font-bold text-navy transition-colors hover:bg-sea aria-pressed:bg-sea cursor-pointer disabled:cursor-default disabled:opacity-70" type="button" data-cart-add aria-pressed="false" data-i18n="cartAdd">კალათაში დამატება</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <nav class="project-pagination mt-10 flex items-center justify-center gap-[9px] max-[560px]:mt-7 max-[560px]:gap-[5px] [&>button]:grid [&>button]:min-w-10 [&>button]:h-10 [&>button]:place-items-center [&>button]:border [&>button]:border-[rgba(19,45,73,0.19)] [&>button]:bg-transparent [&>button]:px-3 [&>button]:text-navy [&>button]:text-[.68rem] [&>button]:cursor-pointer [&>button]:transition [&>button:hover:not(:disabled)]:-translate-y-0.5 [&>button:hover:not(:disabled)]:border-sea-deep [&>button[aria-current=page]]:border-navy [&>button[aria-current=page]]:bg-navy [&>button[aria-current=page]]:text-ivory [&>button:disabled]:cursor-not-allowed [&>button:disabled]:opacity-40 [&>[data-page-previous]]:inline-flex [&>[data-page-previous]]:min-w-[150px] [&>[data-page-previous]]:items-center [&>[data-page-previous]]:justify-center [&>[data-page-previous]]:gap-[11px] [&>[data-page-next]]:inline-flex [&>[data-page-next]]:min-w-[150px] [&>[data-page-next]]:items-center [&>[data-page-next]]:justify-center [&>[data-page-next]]:gap-[11px] max-[560px]:[&>button]:min-w-9 max-[560px]:[&>button]:h-[38px] max-[560px]:[&>button]:px-2 max-[560px]:[&>[data-page-previous]]:min-w-[38px] max-[560px]:[&>[data-page-previous]]:gap-0 max-[560px]:[&>[data-page-next]]:min-w-[38px] max-[560px]:[&>[data-page-next]]:gap-0 max-[560px]:[&_[data-page-previous]_span:not([aria-hidden=true])]:hidden max-[560px]:[&_[data-page-next]_span:not([aria-hidden=true])]:hidden [&[hidden]]:hidden" aria-label="პროექტების გვერდები" hidden>
+          <button type="button" data-page-previous aria-label="წინა გვერდი"><span aria-hidden="true">←</span><span>წინა გვერდი</span></button>
+          <button type="button" data-page-button="1" aria-label="გვერდი 1" aria-current="page">1</button>
+          <button type="button" data-page-button="2" aria-label="გვერდი 2">2</button>
+          <button type="button" data-page-button="3" aria-label="გვერდი 3">3</button>
+          <button type="button" data-page-next aria-label="შემდეგი გვერდი"><span>შემდეგი გვერდი</span><span aria-hidden="true">→</span></button>
+          <span class="visually-hidden absolute h-px w-px overflow-hidden whitespace-nowrap [clip:rect(0,0,0,0)] [clip-path:inset(50%)]" data-page-status aria-live="polite"></span>
+        </nav>
+
+        <div class="portfolio-footer mt-[58px] flex items-center justify-between gap-5 border-t border-[rgba(19,45,73,0.19)] pt-5 text-muted text-[.62rem] max-[560px]:mt-10 max-[560px]:flex-col max-[560px]:items-start max-[560px]:gap-[11px] max-[560px]:text-[.56rem] [&_a]:text-navy [&_a]:font-bold [&_a:hover]:text-sea-deep [&_a:hover]:-translate-y-0.5 min-[1500px]:[&_a:hover]:translate-y-0 [&_a_span]:ml-2 [&_a_span]:text-sea-deep"><span data-i18n="portfolioFooter">შერჩეული არქიტექტურა. ზღვის ჰორიზონტი.</span><a href="#contact"><span data-i18n="chooseAddress">შეარჩიე შენი მისამართი</span> <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell grid min-h-[91px] grid-cols-[1.1fr_1.3fr_1.1fr_1fr_1fr_auto] items-center gap-[22px] border-t border-[rgba(242,247,251,0.16)] bg-navy-deep max-[1050px]:grid-cols-[1fr_1.2fr_1fr_auto] max-[1050px]:gap-[13px] max-[1050px]:py-4 max-[560px]:min-h-0 max-[560px]:grid-cols-2 max-[560px]:gap-x-[10px] max-[560px]:gap-y-4 max-[560px]:py-[19px] [&>p]:m-0 [&>p]:text-[#c4deed] [&>p]:text-[.56rem] [&>p]:leading-[1.8] max-[1050px]:[&>p]:hidden [&_.footer-email]:text-ivory [&_.footer-legal]:text-[#c4deed] [&_.footer-legal]:text-[.56rem] [&_.footer-legal]:leading-[1.8] [&_.back-to-top]:justify-self-center [&_.back-to-top]:text-sea [&_.back-to-top]:font-semibold [&_.copyright]:text-right [&_.copyright]:text-sea [&_.copyright]:whitespace-nowrap max-[560px]:[&_.back-to-top]:col-start-2 max-[560px]:[&_.back-to-top]:justify-self-end max-[560px]:[&_.copyright]:col-span-full max-[560px]:[&_.copyright]:text-left px-[8.1%] max-[1050px]:px-[6%] max-[560px]:px-[21px] min-[1500px]:px-[max(8.1%,calc((100vw-1330px)/2))]">
+      <a class="brand footer-brand inline-flex items-center gap-[11px] [&_.brand-copy>span]:text-ivory [&_.brand-mark]:text-ivory [&_.brand-copy_small]:text-sea [&_.brand-mark>span]:text-sea" href="#home" aria-label="SeaHomes — მთავარ გვერდზე დაბრუნება">
+        <span class="brand-mark grid size-[37px] place-items-center border border-sea-deep font-display text-[.82rem] font-semibold tracking-[-.15em] text-navy max-[1050px]:size-[33px] [&>span]:text-sea-deep" aria-hidden="true">S<span>H</span></span>
+        <span class="brand-copy grid gap-1 [&>span]:font-display [&>span]:text-[.81rem] [&>span]:font-bold [&>span]:tracking-[.12em] [&>small]:text-muted [&>small]:text-[.46rem] [&>small]:font-semibold [&>small]:tracking-[.22em] max-[560px]:[&>span]:text-[.72rem] max-[560px]:[&>small]:text-[.41rem]"><span>SEAHOMES</span><small>COASTAL PROPERTY</small></span>
+      </a>
+      <p>ზღვისპირა სახლები. გააზრებული ცხოვრება.</p>
+      <a class="footer-email text-[.56rem] leading-[1.8] transition-colors duration-200 hover:text-sea min-[1500px]:hover:translate-y-0" href="mailto:hello@SeaHomes.ge">hello@SeaHomes.ge</a>
+      <a class="footer-legal" href="legal.html" data-i18n="privacy">კონფიდენციალურობა და პირობები</a>
+      <a class="back-to-top text-[.56rem] leading-[1.8] text-[#c4deed] transition-[color,transform] duration-200 hover:-translate-y-0.5" href="#home">თავში დაბრუნება ↑</a>
+      <span class="copyright text-[.56rem] leading-[1.8] text-sea text-right whitespace-nowrap">© <span id="current-year">2026</span> SeaHomes</span>
+    </footer>
+
+   <a class="fixed bottom-4 right-4 z-[9] grid size-11 place-items-center rounded-full border border-sea/55 bg-navy text-[1.35rem] text-sea! shadow-[0_8px_24px_rgba(12,33,57,0.22)] transition hover:-translate-y-[3px] hover:bg-sea hover:text-navy-deep! sm:bottom-6 sm:right-6 sm:size-12" href="#home" aria-label="გვერდის თავში დაბრუნება" title="თავში დაბრუნება">
+  <span aria-hidden="true">↑</span>
+</a>
+
+    <script>
+      const menuButton = document.querySelector(".menu-toggle");
+      const siteNav = document.querySelector(".site-nav");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "მენიუს გახსნა" : "მენიუს დახურვა");
+        siteNav.classList.toggle("is-open", !isOpen);
+      });
+
+      siteNav.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "მენიუს გახსნა");
+          siteNav.classList.remove("is-open");
+        }
+      });
+
+      const projectGrid = document.querySelector(".project-grid");
+      const projectPages = [...projectGrid.querySelectorAll(".project-page")];
+      const pagination = document.querySelector(".project-pagination");
+
+      if (projectPages.length > 1) {
+        let currentPage = 1;
+        const pageButtons = [...pagination.querySelectorAll("[data-page-button]")];
+        const previousButton = pagination.querySelector("[data-page-previous]");
+        const nextButton = pagination.querySelector("[data-page-next]");
+        const pageStatus = pagination.querySelector("[data-page-status]");
+
+        const showPage = (page) => {
+          const previousPage = currentPage;
+          currentPage = page;
+          projectPages.forEach((projectPage) => {
+            projectPage.hidden = Number(projectPage.dataset.page) !== currentPage;
+            projectPage.classList.remove("page-turn-forward", "page-turn-backward");
+          });
+          if (previousPage !== 0 && previousPage !== currentPage) {
+            const activePage = projectPages[currentPage - 1];
+            const animationClass = currentPage > previousPage ? "page-turn-forward" : "page-turn-backward";
+            activePage.classList.add(animationClass);
+            activePage.addEventListener("animationend", () => {
+              activePage.classList.remove(animationClass);
+            }, { once: true });
+          }
+          pageButtons.forEach((button) => {
+            if (Number(button.dataset.pageButton) === currentPage) {
+              button.setAttribute("aria-current", "page");
+            } else {
+              button.removeAttribute("aria-current");
+            }
+          });
+          previousButton.disabled = currentPage === 1;
+          nextButton.disabled = currentPage === projectPages.length;
+          pageStatus.textContent = document.documentElement.lang === "ka"
+            ? `პროექტის გვერდი ${currentPage} / ${projectPages.length}`
+            : `Project page ${currentPage} / ${projectPages.length}`;
+          if (previousPage !== currentPage) {
+            const portfolioSection = document.querySelector("#portfolio");
+            const scrollOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+            const scrollTop = portfolioSection.getBoundingClientRect().top + window.scrollY - scrollOffset;
+            window.scrollTo({
+              top: Math.max(0, scrollTop),
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            });
+          }
+        };
+
+        projectGrid.classList.add("is-paginated");
+        pagination.hidden = false;
+        pageButtons.forEach((button) => {
+          button.addEventListener("click", () => showPage(Number(button.dataset.pageButton)));
+        });
+        previousButton.addEventListener("click", () => showPage(currentPage - 1));
+        nextButton.addEventListener("click", () => showPage(currentPage + 1));
+        showPage(currentPage);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const revealTargets = document.querySelectorAll(
+          ".section-heading, .project-card, .about-photo-wrap, .about-copy, .advantage-card, .location-card, .contact-band"
+        );
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.documentElement.classList.add("has-scroll-reveal");
+        revealTargets.forEach((target) => {
+          target.setAttribute("data-reveal", "");
+          revealObserver.observe(target);
+        });
+      }
+
+      document.querySelector("#current-year").textContent = new Date().getFullYear();
+
+      const translations = {
+        ka: {
+          projects: "პროექტები",
+          aboutNav: "ჩვენ შესახებ",
+          advantagesNav: "უპირატესობები",
+          locationsNav: "ლოკაციები",
+          authNav: "შესვლა",
+          registerNav: "რეგისტრაცია",
+          contactNav: 'კონტაქტი <span aria-hidden="true">↗</span>',
+          cartLabel: "კალათა",
+          cartAdd: "კალათაში დამატება",
+          cartAdded: "კალათაშია",
+          cartTitle: "შენი კალათა",
+          cartEmpty: "კალათა ცარიელია.",
+          cartItems: "კალათაში დამატებული პროექტები",
+          cartRemove: "წაშლა",
+          cartClose: "დახურვა",
+          cartContact: 'შეკითხვის გაგრძელება <span aria-hidden="true">↗</span>',
+          cartAddedStatus: "პროექტი კალათაში დაემატა.",
+          cartRemovedStatus: "პროექტი კალათიდან წაიშალა.",
+          heroTitle: "ზღვისპირა ცხოვრება<br><em>შენი მშვიდი მომავალი</em>",
+          aboutTitle: "ჩვენ გვჯერა<br><em>კარგი ადგილის</em><br>ძალის.",
+          aboutText: "SeaHomes აერთიანებს არქიტექტურას, ზღვასთან სიახლოვესა და გააზრებულ დეტალებს. ჩვენი მიზანია, თითოეული სახლი მხოლოდ ლამაზი მისამართი კი არა — ყოველდღიური სიმშვიდის ადგილი იყოს.",
+          signature: "ადგილი შენთვის. ზღვისპირას.",
+          learnMore: "გაიგე მეტი",
+          advantagesTitle: "მეტი, ვიდრე<br><em>მისამართი.</em>",
+          advantagesIntro: "SeaHomes-ში ყოველი დეტალი შექმნილია იმისთვის, რომ ზღვასთან ცხოვრება კომფორტული, მშვიდი და განსაკუთრებული იყოს.",
+          advantage1Title: "ზღვა შენთან ახლოს",
+          advantage1Text: "სანაპიროსთან სიახლოვე ყოველდღიურობას დასვენების რიტმსა და ჰორიზონტის უსასრულო ხედს სძენს.",
+          advantage2Title: "არქიტექტურა ხასიათით",
+          advantage2Text: "თანამედროვე ფორმები, ბუნებრივი გარემო და გააზრებული დეტალები ერთიან, გამორჩეულ სივრცეს ქმნის.",
+          advantage3Title: "შერჩეული სიმშვიდე",
+          advantage3Text: "კერძო და მყუდრო გარემო გაძლევს შესაძლებლობას, ქალაქთან ახლოს იყო და საკუთარ ტემპში იცხოვრო.",
+          locationsTitle: "იპოვე შენი<br><em>სანაპირო.</em>",
+          locationsIntro: "სამი განსხვავებული მისამართი — ზღვისპირა სიმშვიდიდან ქალაქის ენერგიამდე. აირჩიე გარემო, რომელიც შენს რიტმს შეესაბამება.",
+          location1Number: "01 / მწვანე კონცხი",
+          location1Title: "ბუნებასთან ახლოს",
+          location1Text: "მწვანე გარემო და მშვიდი სანაპირო ყოველდღიური განტვირთვისთვის.",
+          location2Number: "02 / გონიო",
+          location2Title: "სანაპიროს საკუთარი რიტმი",
+          location2Text: "ზღვასთან სიახლოვე და სივრცე, სადაც დღე უფრო ნელა მიედინება.",
+          location3Number: "03 / ბათუმის ბულვარი",
+          location3Title: "ქალაქი შენს გვერდით",
+          location3Text: "ქალაქის ცხოვრება, ზღვის ჰორიზონტი და ყველაფერი ახლოს.",
+          contactTitle: "ვიპოვოთ შენი <em>ადგილი.</em>",
+          contactUs: "დაგვიკავშირდი",
+          portfolioTitle: "გადაფურცლე <em>სანაპიროს გვერდები.</em>",
+          portfolioIntro: "თითოეულ გვერდზე ოთხი განსხვავებული სახლია. გამოიყენე ისრები ან გვერდის ნომრები და დაათვალიერე ყველა ფოტო.",
+          page1Label: "გვერდი 01 <span>/ 03</span> · ზღვისპირა სახლები",
+          page2Label: "გვერდი 02 <span>/ 03</span> · ახალი მისამართები",
+          page3Label: "გვერდი 03 <span>/ 03</span> · არქიტექტურის იდეები",
+          portfolioFooter: "შერჩეული არქიტექტურა. ზღვის ჰორიზონტი.",
+          chooseAddress: "შეარჩიე შენი მისამართი",
+          privacy: "კონფიდენციალურობა და პირობები",
+          favoriteAdd: "რჩეულებში დამატება",
+          favoriteRemove: "რჩეულებიდან წაშლა"
+        },
+        en: {
+          projects: "Projects",
+          aboutNav: "About us",
+          advantagesNav: "Advantages",
+          locationsNav: "Locations",
+          authNav: "Login",
+          registerNav: "Register",
+          contactNav: 'Contact <span aria-hidden="true">↗</span>',
+          cartLabel: "Cart",
+          cartAdd: "Add to cart",
+          cartAdded: "In cart",
+          cartTitle: "Your cart",
+          cartEmpty: "Your cart is empty.",
+          cartItems: "Projects in your cart",
+          cartRemove: "Remove",
+          cartClose: "Close",
+          cartContact: 'Continue inquiry <span aria-hidden="true">↗</span>',
+          cartAddedStatus: "Project added to your cart.",
+          cartRemovedStatus: "Project removed from your cart.",
+          heroTitle: "Coastal living.<br><em>Your peaceful future</em>",
+          aboutTitle: "We believe in<br><em>the power of</em><br>the right place.",
+          aboutText: "SeaHomes brings together architecture, proximity to the sea and thoughtful details. Our aim is for every home to be more than an address—a place of everyday calm.",
+          signature: "A place for you. By the sea.",
+          learnMore: "Learn more",
+          advantagesTitle: "More than an<br><em>address.</em>",
+          advantagesIntro: "Every detail at SeaHomes is designed to make coastal living comfortable, calm and exceptional.",
+          advantage1Title: "The sea close to you",
+          advantage1Text: "Proximity to the coast brings a resort-like rhythm and an endless horizon to everyday life.",
+          advantage2Title: "Architecture with character",
+          advantage2Text: "Modern forms, natural surroundings and considered details create a distinctive, unified space.",
+          advantage3Title: "Chosen tranquility",
+          advantage3Text: "A private and peaceful setting lets you stay close to the city while living at your own pace.",
+          locationsTitle: "Find your<br><em>coast.</em>",
+          locationsIntro: "Three distinct addresses, from coastal calm to city energy. Choose the setting that matches your rhythm.",
+          location1Number: "01 / Green Cape",
+          location1Title: "Close to nature",
+          location1Text: "Green surroundings and a peaceful coast for everyday restoration.",
+          location2Number: "02 / Gonio",
+          location2Title: "Your own coastal rhythm",
+          location2Text: "Close to the sea, with space for life to move at a slower pace.",
+          location3Number: "03 / Batumi Boulevard",
+          location3Title: "The city beside you",
+          location3Text: "City life, a sea horizon and everything close at hand.",
+          contactTitle: "Let us find your <em>place.</em>",
+          contactUs: "Contact us",
+          portfolioTitle: "Turn the pages of <em>the coast.</em>",
+          portfolioIntro: "Each page features four distinct homes. Use the arrows or page numbers to browse the collection.",
+          page1Label: "Page 01 <span>/ 03</span> · Coastal homes",
+          page2Label: "Page 02 <span>/ 03</span> · New addresses",
+          page3Label: "Page 03 <span>/ 03</span> · Architectural concepts",
+          portfolioFooter: "Curated architecture. A sea horizon.",
+          chooseAddress: "Choose your address",
+          privacy: "Privacy and terms",
+          favoriteAdd: "Add to favorites",
+          favoriteRemove: "Remove from favorites"
+        }
+      };
+
+      const favoriteButtons = [...document.querySelectorAll("[data-favorite-toggle]")];
+      const favoriteIds = new Set(JSON.parse(localStorage.getItem("nikas-favorites") || "[]"));
+
+      const updateFavoriteButtons = (language) => {
+        favoriteButtons.forEach((button) => {
+          const isFavorite = favoriteIds.has(button.closest(".project-card").dataset.favoriteId);
+          button.setAttribute("aria-pressed", String(isFavorite));
+          button.setAttribute("aria-label", isFavorite ? translations[language].favoriteRemove : translations[language].favoriteAdd);
+          button.textContent = isFavorite ? "♥" : "♡";
+        });
+      };
+
+      favoriteButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const favoriteId = button.closest(".project-card").dataset.favoriteId;
+          if (favoriteIds.has(favoriteId)) {
+            favoriteIds.delete(favoriteId);
+          } else {
+            favoriteIds.add(favoriteId);
+          }
+          localStorage.setItem("nikas-favorites", JSON.stringify([...favoriteIds]));
+          updateFavoriteButtons(document.documentElement.lang);
+        });
+      });
+
+      const cartDialog = document.querySelector("#shopping-cart");
+      const cartOpenButton = document.querySelector("[data-cart-open]");
+      const cartCount = document.querySelector("[data-cart-count]");
+      const cartEmptyMessage = document.querySelector("#cart-empty");
+      const cartItems = document.querySelector("#cart-items");
+      const cartItemTemplate = document.querySelector("[data-cart-item-template]");
+      const cartContactLink = document.querySelector("#cart-contact-link");
+      const cartStatus = document.querySelector("#cart-status");
+      const cartIds = new Set(JSON.parse(localStorage.getItem("nikas-cart") || "[]"));
+      const projectCardsById = new Map(
+        [...document.querySelectorAll(".project-card[data-favorite-id]")]
+          .map((card) => [card.dataset.favoriteId, card])
+      );
+
+      const updateCart = (language) => {
+        for (const id of cartIds) {
+          if (!projectCardsById.has(id)) cartIds.delete(id);
+        }
+
+        const selectedCards = [...cartIds].map((id) => projectCardsById.get(id));
+        cartCount.textContent = String(selectedCards.length);
+        cartOpenButton.setAttribute("aria-label", `${translations[language].cartLabel} (${selectedCards.length})`);
+        cartDialog.querySelector("[data-cart-close]").setAttribute("aria-label", translations[language].cartClose);
+        cartItems.setAttribute("aria-label", translations[language].cartItems);
+        cartEmptyMessage.hidden = selectedCards.length > 0;
+        cartItems.hidden = selectedCards.length === 0;
+        cartItems.replaceChildren();
+
+        selectedCards.forEach((card) => {
+          const item = cartItemTemplate.cloneNode(true);
+          const productId = card.dataset.favoriteId;
+          item.hidden = false;
+          item.removeAttribute("data-cart-item-template");
+          item.querySelector("[data-cart-item-name]").textContent = card.querySelector("h3").textContent.trim();
+          item.querySelector("[data-cart-remove]").dataset.cartRemove = productId;
+          cartItems.append(item);
+        });
+
+        cartContactLink.hidden = selectedCards.length === 0;
+        cartContactLink.href = selectedCards.length
+          ? `contact.html?property=${encodeURIComponent(selectedCards.map((card) => card.querySelector("h3").textContent.trim()).join(", "))}`
+          : "contact.html";
+        document.querySelectorAll("[data-cart-add]").forEach((button) => {
+          const inCart = cartIds.has(button.closest(".project-card").dataset.favoriteId);
+          button.disabled = inCart;
+          button.setAttribute("aria-pressed", String(inCart));
+          button.textContent = inCart ? translations[language].cartAdded : translations[language].cartAdd;
+        });
+
+        localStorage.setItem("nikas-cart", JSON.stringify([...cartIds]));
+      };
+
+      document.querySelectorAll("[data-cart-add]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const productId = button.closest(".project-card").dataset.favoriteId;
+          if (cartIds.has(productId)) return;
+          cartIds.add(productId);
+          localStorage.setItem("nikas-cart", JSON.stringify([...cartIds]));
+          cartStatus.textContent = translations[document.documentElement.lang].cartAddedStatus;
+          updateCart(document.documentElement.lang);
+        });
+      });
+
+      cartItems.addEventListener("click", (event) => {
+        const removeButton = event.target.closest("[data-cart-remove]");
+        if (!removeButton) return;
+        cartIds.delete(removeButton.dataset.cartRemove);
+        localStorage.setItem("nikas-cart", JSON.stringify([...cartIds]));
+        cartStatus.textContent = translations[document.documentElement.lang].cartRemovedStatus;
+        updateCart(document.documentElement.lang);
+      });
+
+      cartOpenButton.addEventListener("click", () => {
+        updateCart(document.documentElement.lang);
+        if (!cartDialog.open) cartDialog.showModal();
+      });
+      cartDialog.querySelector("[data-cart-close]").addEventListener("click", () => cartDialog.close());
+      cartDialog.addEventListener("click", (event) => {
+        if (event.target === cartDialog) cartDialog.close();
+      });
+
+      const languageToggle = document.querySelector("[data-language-toggle]");
+      const savedLanguage = localStorage.getItem("nikas-language") || "ka";
+
+      const setLanguage = (language) => {
+        document.documentElement.lang = language;
+        localStorage.setItem("nikas-language", language);
+        languageToggle.textContent = language === "ka" ? "EN" : "KA";
+        languageToggle.setAttribute("aria-label", language === "ka" ? "Switch to English" : "Switch to Georgian");
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.dataset.i18n;
+          if (translations[language][key]) {
+            element.innerHTML = translations[language][key];
+          }
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+          const key = element.dataset.i18nHtml;
+          if (translations[language][key]) {
+            element.innerHTML = translations[language][key];
+          }
+        });
+        document.title = language === "ka"
+          ? "SeaHomes — ზღვისპირა სახლები"
+          : "SeaHomes — Coastal homes";
+        document.querySelector(".skip-link").textContent = language === "ka"
+          ? "გადადით მთავარ შინაარსზე"
+          : "Skip to main content";
+        const previousPage = document.querySelector("[data-page-previous]");
+        const nextPage = document.querySelector("[data-page-next]");
+        if (previousPage) previousPage.setAttribute("aria-label", language === "ka" ? "წინა გვერდი" : "Previous page");
+        if (nextPage) nextPage.setAttribute("aria-label", language === "ka" ? "შემდეგი გვერდი" : "Next page");
+        const pageStatus = document.querySelector("[data-page-status]");
+        if (pageStatus) {
+          const currentButton = document.querySelector("[data-page-button][aria-current='page']");
+          const currentPage = currentButton ? Number(currentButton.dataset.pageButton) : 1;
+          pageStatus.textContent = language === "ka"
+            ? `პროექტის გვერდი ${currentPage} / 3`
+            : `Project page ${currentPage} / 3`;
+        }
+        updateFavoriteButtons(language);
+        updateCart(language);
+      };
+
+      languageToggle.addEventListener("click", () => {
+        setLanguage(document.documentElement.lang === "ka" ? "en" : "ka");
+      });
+
+      setLanguage(savedLanguage);
+    </script>
+  </body>
+</html>
